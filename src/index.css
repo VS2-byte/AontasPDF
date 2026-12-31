@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   AontasPDF — Sistema grafico sobrio, piatto, zero sfumature, zero bagliori
+   Unico colore d'accento: #e11d48
+   ========================================================================= */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0f1115;
+  --bg-sidebar: #14171d;
+  --bg-panel: #161920;
+  --bg-surface: #1c2029;
+  --bg-surface-hover: #232834;
+  --bg-input: #111318;
+  --border: #282d39;
+  --border-strong: #363d4d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-fg: #ffffff;
+  --accent-soft: #2a1319;
+  --accent-soft-border: #591c2b;
+  --accent-text: #fda4af;
+  --doc-desk: #0b0d11;
+  --overlay-bg: rgba(10, 12, 16, 0.8);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-app: #f3f4f6;
+  --bg-sidebar: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-surface: #f8fafc;
+  --bg-surface-hover: #eef2f6;
+  --bg-input: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #e11d48;
+  --accent-hover: #be123c;
+  --accent-fg: #ffffff;
+  --accent-soft: #fff1f2;
+  --accent-soft-border: #fecdd3;
+  --accent-text: #be123c;
+  --doc-desk: #e2e8f0;
+  --overlay-bg: rgba(15, 23, 42, 0.45);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar sobrie coerenti col tema */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 4px;
+}
+
+/* Componenti piatti riutilizzabili */
+.ui-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 6px;
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.ui-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ui-btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 700;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.ui-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ui-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.ui-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ui-btn-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+
+.ui-btn-accent-soft:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.ui-switch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 120ms ease;
+}
+
+.ui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 120ms ease;
+}
+
+.ui-switch[aria-checked="true"] {
+  background-color: var(--accent);
+}
+
+.ui-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
